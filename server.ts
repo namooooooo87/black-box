@@ -1,6 +1,6 @@
 import crypto from 'crypto';
 import dotenv from 'dotenv';
-import express, { NextFunction, Request, Response } from 'express';
+import express, { type NextFunction, type Request, type Response } from 'express';
 import fs from 'fs';
 import path from 'path';
 import { GoogleGenAI, ThinkingLevel } from '@google/genai';
@@ -9,7 +9,9 @@ dotenv.config();
 
 const PORT = Number(process.env.PORT || 3000);
 const isProd = process.env.NODE_ENV === 'production';
-const STATE_FILE = path.resolve(process.cwd(), '.blackbox-scoreboard.json');
+const STATE_FILE = process.env.SCOREBOARD_FILE
+  ? path.resolve(process.env.SCOREBOARD_FILE)
+  : path.resolve(process.cwd(), '.blackbox-scoreboard.json');
 const ADMIN_SESSION_SECRET =
   (process.env.ADMIN_SESSION_SECRET || '').trim() || crypto.randomBytes(32).toString('hex');
 const ADMIN_TOKEN_TTL_MS = 12 * 60 * 60 * 1000; // 12 hours
@@ -696,7 +698,7 @@ async function startServer() {
   } else {
     const distPath = path.resolve(process.cwd(), 'dist');
     app.use(express.static(distPath));
-    app.get('/{*splat}', (_req, res) => {
+    app.get('*', (_req, res) => {
       res.sendFile(path.join(distPath, 'index.html'));
     });
   }

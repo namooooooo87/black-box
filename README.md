@@ -47,9 +47,15 @@ npm run build
 NODE_ENV=production npm start
 ```
 
-## GitHub 연동 클라우드 배포 방법
+## GitHub 배포 방법
 
-이 프로젝트는 **실시간 팀 점수판, AI 힌트 API, 관리자 모니터링**을 위해 Node.js(Express) 백엔드 서버가 함께 실행되어야 합니다. (정적 호스팅 전용인 GitHub Pages에서는 서버 API가 동작하지 않으므로 아래 Node 호스팅 서비스를 권장합니다.)
+### 1. GitHub Pages 배포 (정적 3D 게임 + 내장 힌트)
+`vite.config.ts`에 `base: '/black-box/'`가 설정되어 있으며 `.github/workflows/deploy.yml`이 포함되어 있습니다.
+1. GitHub 저장소 **`Settings > Pages > Build and deployment > Source`**에서 **`GitHub Actions`**를 선택하세요.
+2. `main` 브랜치에 푸시하면 자동으로 빌드되어 `https://namooooooo87.github.io/black-box/`에 배포됩니다.
+> 참고: GitHub Pages는 정적 파일만 호스팅하므로 3D 탐험, 문제 풀이, 내장 3단계 힌트, 로컬 자동 저장은 모두 정상 작동하지만, 실시간 다인원 팀 점수판·Gemini AI·관리자 대시보드를 사용하려면 아래 Node 서버 호스팅을 이용해야 합니다.
+
+### 2. Node.js 클라우드 배포 (실시간 팀 점수판 · AI · 관리자 포함 전체 기능)
 
 - **Render / Railway / Fly.io**:
   - Build Command: `npm install && npm run build`
